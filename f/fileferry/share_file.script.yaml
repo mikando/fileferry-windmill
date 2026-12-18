@@ -1,0 +1,54 @@
+summary: Share File
+description: Upload a file to FileFerry, verify its SHA-256 digest and return an
+  expiring download URL.
+lock: '!inline f/fileferry/share_file.script.lock'
+kind: script
+schema:
+  type: object
+  order:
+    - connection
+    - file
+    - fileName
+    - keepForDays
+    - directDownload
+    - password
+    - logoUrl
+  properties:
+    connection:
+      type: object
+      description: Select a FileFerry resource with an upload token.
+      format: resource-fileferry
+      title: FileFerry connection
+    directDownload:
+      type: boolean
+      description: Skip the landing page. Password protection still applies.
+      default: false
+      title: Direct download
+    file:
+      type: string
+      description: Choose a file or map Base64 content from a previous step.
+      contentEncoding: base64
+      title: File
+    fileName:
+      type: string
+      description: Include the extension, for example report.csv.
+      title: File name
+    keepForDays:
+      type: integer
+      default: 1
+      maximum: 365
+      minimum: 1
+      title: Keep file for days
+    logoUrl:
+      type: string
+      description: Optional public HTTPS URL to a PNG or SVG logo.
+      title: Logo URL
+    password:
+      type: string
+      description: Optional. Bind a dedicated secret variable, never your upload token.
+      format: password
+      title: Download password
+  required:
+    - connection
+    - file
+    - fileName

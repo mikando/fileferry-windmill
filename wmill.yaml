@@ -1,0 +1,11 @@
+defaultTs: bun
+includes:
+  - fileferry.resource-type.yaml
+  - f/fileferry/**
+excludes: []
+skipVariables: true
+skipSecrets: true
+skipResources: true
+skipResourceTypes: false
+skipSchedules: true
+skipTriggers: true

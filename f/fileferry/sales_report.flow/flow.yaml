@@ -1,0 +1,80 @@
+summary: Share a sales report with FileFerry
+description: Generate a sample CSV, share it for one day and optionally email
+  the link. Choose a FileFerry connection. To send email, also supply SMTP,
+  sender and recipient. Leave all three blank for link only.
+value:
+  modules:
+    - id: report
+      summary: Generate a sample sales report
+      value:
+        type: rawscript
+        content: '!inline generate_a_sample_sales_report.inline_script.ts'
+        input_transforms: {}
+        lock: '!inline generate_a_sample_sales_report.inline_script.lock'
+        language: bun
+    - id: share
+      summary: Share File for one day
+      value:
+        type: script
+        input_transforms:
+          connection:
+            type: javascript
+            expr: flow_input.connection
+          directDownload:
+            type: static
+            value: false
+          file:
+            type: javascript
+            expr: results.report.file
+          fileName:
+            type: javascript
+            expr: results.report.fileName
+          keepForDays:
+            type: static
+            value: 1
+        path: f/fileferry/share_file
+    - id: email
+      summary: Email the download link if configured
+      value:
+        type: rawscript
+        content: '!inline email_the_download_link_if_configured.inline_script.py'
+        input_transforms:
+          mail:
+            type: javascript
+            expr: flow_input.mail ?? null
+          recipient:
+            type: javascript
+            expr: flow_input.recipient ?? ""
+          sender:
+            type: javascript
+            expr: flow_input.sender ?? ""
+          share:
+            type: javascript
+            expr: results.share
+        lock: '!inline email_the_download_link_if_configured.inline_script.lock'
+        language: python3
+schema:
+  type: object
+  order:
+    - connection
+    - mail
+    - sender
+    - recipient
+  properties:
+    connection:
+      type: object
+      description: Select a FileFerry resource with an upload token.
+      format: resource-fileferry
+      title: FileFerry connection
+    mail:
+      type: object
+      format: resource-smtp
+      title: SMTP connection (optional)
+    recipient:
+      type: string
+      title: To (optional)
+    sender:
+      type: string
+      title: From (optional)
+  required:
+    - connection

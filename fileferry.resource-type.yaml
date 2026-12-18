@@ -1,0 +1,20 @@
+{
+  "display_name": "FileFerry",
+  "description": "Share files using expiring links. Copy the upload token from Settings in FileFerry. Store it as a secret variable and reference it here.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "token": {
+        "type": "string",
+        "title": "Upload token",
+        "format": "password",
+        "description": "Reference your FileFerry upload token using a Windmill secret variable."
+      }
+    },
+    "required": [
+      "token"
+    ]
+  },
+  "format_extension": null,
+  "is_fileset": false
+}

@@ -1,0 +1,17 @@
+summary: Get Credits
+description: Check remaining FileFerry storage in byte-days and bandwidth in
+  bytes without an upload.
+lock: '!inline f/fileferry/get_credits.script.lock'
+kind: script
+schema:
+  type: object
+  order:
+    - connection
+  properties:
+    connection:
+      type: object
+      description: Select a FileFerry resource with an upload token.
+      format: resource-fileferry
+      title: FileFerry connection
+  required:
+    - connection

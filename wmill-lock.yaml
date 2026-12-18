@@ -1,0 +1,7 @@
+version: v2
+locks:
+  f/fileferry/get_credits: 7af5958401d30087b0d556eaf4ee6582160de549258c3f3e5d4d6d7ae63aad40
+  f/fileferry/sales_report.flow+__flow_hash: 5e153ca1ca7987e9faa9c82e7ae237c2101b3fc86c7a448117107d4787852b09
+  f/fileferry/sales_report.flow+email_the_download_link_if_configured.inline_script.py: 09b92b595f48598bdc6efdb64f003a16ada9715b41cb838f5e2100f12837f3f0
+  f/fileferry/sales_report.flow+generate_a_sample_sales_report.inline_script.ts: 6b252efc412143c49d1a65b212b5686dab309979c3d7c264ddf4473a92ee4c9b
+  f/fileferry/share_file: 109622a0b39a3536ed87d075e0b9de231929c3984fb7f115316990fe9ccbf402
