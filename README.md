@@ -12,7 +12,7 @@ npx wmill workspace add fileferry-target YOUR_WORKSPACE_ID https://app.windmill.
 npx wmill sync push --workspace fileferry-target --dry-run --keep-deleted
 ```
 
-Review the preview before deploying. Windmill uses `f/` for [workspace folders](https://www.windmill.dev/docs/core_concepts/roles_and_permissions), so `f/fileferry/share_file` is the `share_file` script in the `fileferry` folder. The [sync configuration](wmill.yaml) selects the FileFerry resource type and the `f/fileferry` folder. It excludes saved connections, variables and secrets. Existing scripts and flows at the same paths may be updated.
+Review the preview before deploying. The [sync configuration](wmill.yaml) selects the FileFerry resource type and the `f/fileferry` folder. It excludes saved connections, variables and secrets. Existing scripts and flows at the same paths may be updated.
 
 ```sh
 npx wmill sync push --workspace fileferry-target --keep-deleted
